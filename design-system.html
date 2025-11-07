@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HERMIO - Design System v3.0</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Light mode (default) */
+            --bg-primary: #FFFFFF;
+            --bg-secondary: #F5F5F5;
+            --bg-elevated: #FFFFFF;
+            --text-primary: #0F0F0F;
+            --text-secondary: #666666;
+            --border-color: #E5E5E5;
+            --logo-text: #0F0F0F;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0F0F0F;
+            --bg-secondary: #1A1A1A;
+            --bg-elevated: #1A1A1A;
+            --text-primary: #FFFFFF;
+            --text-secondary: #B8B8B8;
+            --border-color: #333;
+            --logo-text: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        /* THEME TOGGLE */
+        .theme-toggle {
+            position: fixed;
+            top: 30px;
+            right: 40px;
+            z-index: 1000;
+            background: var(--bg-elevated);
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .theme-toggle:hover {
+            border-color: #8B5CF6;
+            box-shadow: 0 6px 30px rgba(139, 92, 246, 0.3);
+        }
+
+        .theme-toggle-icon {
+            font-size: 20px;
+        }
+
+        .theme-toggle-text {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+
+        /* HEADER */
+        .header {
+            text-align: center;
+            margin-bottom: 80px;
+            padding-bottom: 40px;
+            border-bottom: 2px solid #8B5CF6;
+        }
+
+        .logo-container {
+            display: inline-flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .logo-text {
+            font-family: 'Luckiest Guy', cursive;
+            font-size: 72px;
+            color: var(--logo-text);
+            letter-spacing: 2px;
+            line-height: 1;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            margin-top: -8px;
+        }
+
+        .subtitle {
+            font-size: 24px;
+            font-weight: 600;
+            color: #8B5CF6;
+        }
+
+        /* SECTIONS */
+        .section {
+            margin-bottom: 100px;
+        }
+
+        .section-title {
+            font-family: 'Luckiest Guy', cursive;
+            font-size: 48px;
+            color: #8B5CF6;
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+        }
+
+        .section-subtitle {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 30px;
+            margin-top: 40px;
+        }
+
+        .description {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 800px;
+        }
+
+        /* PRINCIPES DE DESIGN */
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .principle-card {
+            background: var(--bg-elevated);
+            border: 2px solid #8B5CF6;
+            border-radius: 16px;
+            padding: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .principle-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(139, 92, 246, 0.3);
+        }
+
+        .principle-number {
+            font-family: 'Luckiest Guy', cursive;
+            font-size: 48px;
+            color: #8B5CF6;
+            margin-bottom: 15px;
+        }
+
+        .principle-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .principle-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* LOGO SHOWCASE */
+        .logo-showcase {
+            background: var(--bg-elevated);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 60px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo-examples {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .logo-example {
+            padding: 40px 30px;
+            border-radius: 12px;
+        }
+
+        .logo-example-dark { background: #0F0F0F; }
+        .logo-example-light { background: #FFFFFF; }
+        .logo-example-purple { background: #8B5CF6; }
+
+        .logo-display {
+            display: inline-flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .logo-display-text {
+            font-family: 'Luckiest Guy', cursive;
+            font-size: 48px;
+            line-height: 1;
+            letter-spacing: 1px;
+        }
+
+        .logo-display-icon {
+            width: 32px;
+            height: 32px;
+            margin-top: -4px;
+        }
+
+        /* COLOR PALETTE */
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        .color-card {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .color-card:hover {
+            transform: scale(1.05);
+        }
+
+        .color-swatch {
+            height: 160px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 30px;
+            gap: 6px;
+        }
+
+        .color-swatch-logo {
+            font-family: 'Luckiest Guy', cursive;
+            font-size: 28px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            line-height: 1;
+        }
+
+        .color-swatch-icon {
+            width: 20px;
+            height: 20px;
+            margin-top: -4px;
+        }
+
+        .color-info {
+            background: var(--bg-elevated);
+            padding: 20px;
+        }
+
+        .color-name {
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+
+        .color-code {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #8B5CF6;
+            margin-bottom: 8px;
+        }
+
+        .color-usage {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* TYPOGRAPHY */
+        .typo-sample {
+            background: var(--bg-elevated);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .typo-display {
+            margin-bottom: 15px;
+        }
+
+        .typo-meta {
+            display: flex;
+            gap: 30px;
+            font-size: 13px;
+            color: #8B5CF6;
+            font-family: 'Courier New', monospace;
+            flex-wrap: wrap;
+        }
+
+        .luckiest-sample {
+            font-family: 'Luckiest Guy', cursive;
+        }
+
+        .h1-sample { font-size: 64px; font-weight: 800; line-height: 1.1; }
+        .h2-sample { font-size: 48px; font-weight: 800; line-height: 1.2; }
+        .h3-sample { font-size: 32px; font-weight: 700; line-height: 1.3; }
+        .h4-sample { font-size: 24px; font-weight: 600; line-height: 1.4; }
+        .body-sample { font-size: 16px; font-weight: 400; line-height: 1.6; }
+        .small-sample { font-size: 14px; font-weight: 400; line-height: 1.5; }
+
+        /* SECTIONS EXAMPLES */
+        .section-example {
+            margin-bottom: 40px;
+            border-radius: 16px;
+            overflow: hidden;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .section-light { background: #FFFFFF; color: #0F0F0F; }
+        .section-dark { background: #0F0F0F; color: #E5E5E5; }
+        .section-purple { background: #8B5CF6; color: #FFFFFF; }
+        .section-purple-dark { background: #6D28D9; color: #FFFFFF; }
+        .section-gradient { 
+            background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%); 
+            color: #FFFFFF; 
+        }
+
+        .section-example h3 {
+            font-family: 'Luckiest Guy', cursive;
+            font-size: 48px;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .section-example p {
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        /* BUTTONS */
+        .btn-demo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 16px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-purple {
+            background: #8B5CF6;
+            color: #FFFFFF;
+        }
+
+        .btn-purple:hover {
+            background: #7C3AED;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn-green {
+            background: #10B981;
+            color: #FFFFFF;
+        }
+
+        .btn-green:hover {
+            background: #059669;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid currentColor;
+        }
+
+        .btn-outline-purple {
+            color: #8B5CF6;
+            border-color: #8B5CF6;
+        }
+
+        .btn-outline-purple:hover {
+            background: rgba(139, 92, 246, 0.1);
+        }
+
+        .btn-outline-green {
+            color: #10B981;
+            border-color: #10B981;
+        }
+
+        .btn-outline-green:hover {
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .btn-outline-white {
+            color: #FFFFFF;
+            border-color: #FFFFFF;
+            border-width: 3px;
+        }
+
+        .btn-outline-white:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* COMPONENTS */
+        .components-dual {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .component-card-dark {
+            background: var(--bg-elevated);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 40px;
+        }
+
+        .component-card-light {
+            background: #F5F5F5;
+            border: 2px solid #B8B8B8;
+            border-radius: 16px;
+            padding: 40px;
+        }
+
+        .component-title-dark {
+            font-weight: 700;
+            font-size: 20px;
+            color: #8B5CF6;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .component-title-light {
+            font-weight: 700;
+            font-size: 20px;
+            color: #6D28D9;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .button-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .button-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* BADGE */
+        .badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .badge-purple { background: #8B5CF6; color: #FFFFFF; }
+        .badge-green { background: #10B981; color: #FFFFFF; }
+        .badge-orange { background: #F97316; color: #FFFFFF; }
+        .badge-cyan { background: #06B6D4; color: #FFFFFF; }
+        .badge-outline-dark { background: transparent; border: 2px solid #8B5CF6; color: #8B5CF6; }
+        .badge-outline-light { background: transparent; border: 2px solid #6D28D9; color: #6D28D9; }
+
+        /* ICONOGRAPHY */
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 20px;
+        }
+
+        .icon-item {
+            background: var(--bg-elevated);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .icon-item:hover {
+            border-color: #8B5CF6;
+            transform: translateY(-5px);
+        }
+
+        .icon-symbol {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .icon-name {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* LUCIDE ICON EXAMPLES */
+        .lucide-section {
+            background: var(--bg-elevated);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 40px;
+            margin-top: 40px;
+        }
+
+        .lucide-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .lucide-item {
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .lucide-item:hover {
+            border-color: #8B5CF6;
+            background: var(--bg-elevated);
+        }
+
+        .lucide-name {
+            font-size: 13px;
+            color: #8B5CF6;
+            margin-top: 10px;
+            font-family: 'Courier New', monospace;
+        }
+
+        @media (max-width: 768px) {
+            .components-dual {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo-text {
+                font-size: 48px;
+            }
+            
+            .logo-icon {
+                width: 32px;
+                height: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- THEME TOGGLE -->
+    <div class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
+        <span class="theme-toggle-icon" id="themeIcon">☀️</span>
+        <span class="theme-toggle-text" id="themeText">Light Mode</span>
+    </div>
+
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="logo-container">
+                <span class="logo-text">hermio</span>
+                <svg class="logo-icon" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0 9.33333C0 2.66667 2.66667 0 9.33333 0H70.6667C77.3333 0 80 2.66667 80 9.33333V53.3333C80 60 77.3333 62.6667 70.6667 62.6667H26.6667L6.66667 80V62.6667C0 62.6667 0 60 0 53.3333V9.33333Z" fill="#8B5CF6"/>
+                    <path d="M55.4922 47L43.7734 47.5625L43.6797 36.7344H38.2891L37.9609 47H27.4609L28.3516 14.0469L39.5078 14.5625L38.8047 31.3906H44.0078L44.0547 13.2969L54.7422 13.5781L55.4922 47Z" fill="white"/>
+                </svg>
+            </div>
+            <div class="subtitle">Design System v3.0 — Final</div>
+        </div>
+
+        <!-- LOGO SECTION -->
+        <section class="section">
+            <h2 class="section-title">LOGO</h2>
+            <p class="description">
+                Le logo Hermio combine le texte en Luckiest Guy avec l'icône de chat en exposant. 
+                Le H dans la bulle symbolise l'assistance IA conversationnelle.
+            </p>
+
+            <div class="logo-showcase">
+                <h3 class="section-subtitle">Variations du Logo</h3>
+                <div class="logo-examples">
+                    <div class="logo-example logo-example-dark">
+                        <div class="logo-display">
+                            <span class="logo-display-text" style="color: #FFFFFF;">hermio</span>
+                            <svg class="logo-display-icon" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M0 9.33333C0 2.66667 2.66667 0 9.33333 0H70.6667C77.3333 0 80 2.66667 80 9.33333V53.3333C80 60 77.3333 62.6667 70.6667 62.6667H26.6667L6.66667 80V62.6667C0 62.6667 0 60 0 53.3333V9.33333Z" fill="#8B5CF6"/>
+                                <path d="M55.4922 47L43.7734 47.5625L43.6797 36.7344H38.2891L37.9609 47H27.4609L28.3516 14.0469L39.5078 14.5625L38.8047 31.3906H44.0078L44.0547 13.2969L54.7422 13.5781L55.4922 47Z" fill="white"/>
+                            </svg>
+                        </div>
+                        <p style="color: #B8B8B8; font-size: 12px; margin-top: 10px;">Sur fond dark (#0F0F0F)</p>
+                    </div>
+
+                    <div class="logo-example logo-example-light">
+                        <div class="logo-display">
+                            <span class="logo-display-text" style="color: #0F0F0F;">hermio</span>
+                            <svg class="logo-display-icon" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M0 9.33333C0 2.66667 2.66667 0 9.33333 0H70.6667C77.3333 0 80 2.66667 80 9.33333V53.3333C80 60 77.3333 62.6667 70.6667 62.6667H26.6667L6.66667 80V62.6667C0 62.6667 0 60 0 53.3333V9.33333Z" fill="#8B5CF6"/>
+                                <path d="M55.4922 47L43.7734 47.5625L43.6797 36.7344H38.2891L37.9609 47H27.4609L28.3516 14.0469L39.5078 14.5625L38.8047 31.3906H44.0078L44.0547 13.2969L54.7422 13.5781L55.4922 47Z" fill="white"/>
+                            </svg>
+                        </div>
+                        <p style="color: #666666; font-size: 12px; margin-top: 10px;">Sur fond light (#FFFFFF)</p>
+                    </div>
+
+                    <div class="logo-example logo-example-purple">
+                        <div class="logo-display">
+                            <span class="logo-display-text" style="color: #FFFFFF;">hermio</span>
+                            <svg class="logo-display-icon" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M70.667 0C77.3333 8.52273e-05 79.9999 2.66669 80 9.33301V53.333C80 59.9996 77.3334 62.6669 70.667 62.667H26.667L6.66699 80V62.667C0.000325203 62.667 0 59.9997 0 53.333V9.33301C8.70922e-05 2.66669 2.66669 8.70944e-05 9.33301 0H70.667ZM44.0078 31.3906H38.8047L39.5078 14.5625L28.3516 14.0469L27.4609 47H37.9609L38.2891 36.7344H43.6797L43.7734 47.5625L55.4922 47L54.7422 13.5781L44.0547 13.2969L44.0078 31.3906Z" fill="white"/>
+                            </svg>
+                        </div>
+                        <p style="color: rgba(255,255,255,0.8); font-size: 12px; margin-top: 10px;">Sur fond purple (inversé)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="typo-sample">
+                <h4 style="color: #8B5CF6; margin-bottom: 15px;">🎨 Règles du Logo</h4>
+                <ul style="color: #B8B8B8; line-height: 2;">
+                    <li><strong>Texte :</strong> Luckiest Guy, minuscules "hermio"</li>
+                    <li><strong>Icône :</strong> En exposant (superscript) en haut à droite du texte</li>
+                    <li><strong>Couleurs :</strong> 
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Sur fond dark (#0F0F0F) → Texte <strong>#FFFFFF</strong> / Icône <strong>PURPLE #8B5CF6</strong></li>
+                            <li>Sur fond light (#FFFFFF) → Texte #0F0F0F / Icône <strong>PURPLE #8B5CF6</strong></li>
+                            <li>Sur fond coloré (purple, gradients) → Texte #FFFFFF / Icône <strong>BLANCHE</strong></li>
+                        </ul>
+                    </li>
+                    <li><strong>Règle simple :</strong> Icône toujours purple, sauf sur fond purple où elle devient blanche</li>
+                    <li><strong>Espacement :</strong> 8px entre le texte et l'icône</li>
+                    <li><strong>Alignement :</strong> Icône légèrement au-dessus de la ligne de base du texte</li>
+                    <li><strong>Zone de protection :</strong> Marge minimale = hauteur du H autour du logo</li>
+                    <li><strong>Taille minimale :</strong> 120px de largeur totale pour lisibilité</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- PRINCIPES DE DESIGN -->
+        <section class="section">
+            <h2 class="section-title">PRINCIPES</h2>
+            <p class="description">
+                Notre design system repose sur des principes forts qui reflètent l'identité d'Hermio : 
+                BOLD, intelligent, accessible et centré sur l'action.
+            </p>
+            
+            <div class="principles-grid">
+                <div class="principle-card">
+                    <div class="principle-number">01</div>
+                    <div class="principle-title">BOLD & IMPACTANT</div>
+                    <p class="principle-desc">
+                        Des typographies grasses (ExtraBold 800 pour H1), des contrastes marqués, des couleurs vives. 
+                        Luckiest Guy réservée aux accents spéciaux dans les cartes POP.
+                    </p>
+                </div>
+
+                <div class="principle-card">
+                    <div class="principle-number">02</div>
+                    <div class="principle-title">LISIBILITÉ MAXIMALE</div>
+                    <p class="principle-desc">
+                        Le style ne doit jamais nuire à la compréhension. Ratios de contraste WCAG AAA, 
+                        hiérarchie claire, espacement généreux. Poppins pour une lecture pro.
+                    </p>
+                </div>
+
+                <div class="principle-card">
+                    <div class="principle-number">03</div>
+                    <div class="principle-title">ORIENTÉ ACTION</div>
+                    <p class="principle-desc">
+                        Chaque élément guide l'utilisateur vers une action. CTAs ultra-visibles (purple primary, green secondary), 
+                        micro-interactions engageantes, feedback immédiat.
+                    </p>
+                </div>
+
+                <div class="principle-card">
+                    <div class="principle-number">04</div>
+                    <div class="principle-title">TECH PREMIUM</div>
+                    <p class="principle-desc">
+                        Un équilibre entre modernité tech (Lucide icons) et chaleur humaine (emojis pour la front). 
+                        L'IA doit être perçue comme un allié puissant et accessible.
+                    </p>
+                </div>
+
+                <div class="principle-card">
+                    <div class="principle-number">05</div>
+                    <div class="principle-title">COHÉRENCE SYSTÉMIQUE</div>
+                    <p class="principle-desc">
+                        Chaque couleur, typo, espacement suit une logique mathématique. 
+                        Composants en versions dark ET light pour tous les contextes.
+                    </p>
+                </div>
+
+                <div class="principle-card">
+                    <div class="principle-number">06</div>
+                    <div class="principle-title">MODULAIRE & SCALABLE</div>
+                    <p class="principle-desc">
+                        Des composants réutilisables qui s'adaptent à tous les contextes. 
+                        Du mobile au desktop, du light au dark, front au back.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PALETTE DE COULEURS -->
+        <section class="section">
+            <h2 class="section-title">COULEURS</h2>
+            
+            <h3 class="section-subtitle">⚡ Couleurs Principales - Purple Scale</h3>
+            <p class="description">
+                Notre palette principale construite autour du Purple Magic, 
+                avec des variations calculées pour tous les états UI.
+            </p>
+            
+            <div class="color-grid">
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #F3EDFF;">
+                        <span class="color-swatch-logo" style="color: #6D28D9;">hermio</span>
+                        <svg class="color-swatch-icon" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0 9.33333C0 2.66667 2.66667 0 9.33333 0H70.6667C77.3333 0 80 2.66667 80 9.33333V53.3333C80 60 77.3333 62.6667 70.6667 62.6667H26.6667L6.66667 80V62.6667C0 62.6667 0 60 0 53.3333V9.33333Z" fill="#8B5CF6"/>
+                            <path d="M55.4922 47L43.7734 47.5625L43.6797 36.7344H38.2891L37.9609 47H27.4609L28.3516 14.0469L39.5078 14.5625L38.8047 31.3906H44.0078L44.0547 13.2969L54.7422 13.5781L55.4922 47Z" fill="white"/>
+                        </svg>
+                    </div>
+                    <div class="color-info">
+                        <div class="color-name">Purple 50</div>
+                        <div class="color-code">#F3EDFF</div>
+                        <div class="color-usage">Backgrounds légers, hover states subtils</div>
+                    </div>
+                </div>
+
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #DDD6FE;">
+                        <span class="color-swatch-logo" style="color: #5B21B6;">hermio</span>
+                        <svg class="color-swatch-icon" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0 9.33333C0 2.66667 2.66667 0 9.33333 0H70.6667C77.3333 0 80 2.66667 80 9.33333V53.3333C80 60 77.3333 62.6667 70.6667 62.6667H26.6667L6.66667 80V62.6667C0 62.6667 0 60 0 53.3333V9.33333Z" fill="#8B5CF6"/>
+                            <path d="M55.4922 47L43.7734 47.5625L43.6797 36.7344H38.2891L37.9609 47H27.4609L28.3516 14.0469L39.5078 14.5625L38.8047 31.3906H44.0078L44.0547 13.2969L54.7422 13.5781L55.4922 47Z" fill="white"/>
+                        </svg>
+                    </div>
+                    <div class="color-info">
+                        <div class="color-name">Purple 100</div>
+                        <div class="color-code">#DDD6FE</div>
+                        <div class="color-usage">Badges light mode, pills, sections claires</div>
+                    </div>
+                </div>
+
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #8B5CF6;">
+                        <span class="color-swatch-logo" style="color: #FFFFFF;">hermio</span>
+                        <svg class="color-swatch-icon" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M70.667 0C77.3333 8.52273e-05 79.9999 2.66669 80 9.33301V53.333C80 59.9996 77.3334 62.6669 70.667 62.667H26.667L6.66699 80V62.667C0.000325203 62.667 0 59.9997 0 53.333V9.33301C8.70922e-05 2.66669 2.66669 8.70944e-05 9.33301 0H70.667ZM44.0078 31.3906H38.8047L39.5078 14.5625L28.3516 14.0469L27.4609 47H37.9609L38.2891 36.7344H43.6797L43.7734 47.5625L55.4922 47L54.7422 13.5781L44.0547 13.2969L44.0078 31.3906Z" fill="white"/>
+                        </svg>
+                    </div>
+                    <div class="color-info">
+                        <div class="color-name">Purple 400 - PRIMARY</div>
+                        <div class="color-code">#8B5CF6</div>
+                        <div class="color-usage">⭐ CTAs primaires, logo, accents clés</div>
+                    </div>
+                </div>
+
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #7C3AED;">
+                        <span class="color-swatch-logo" style="color: #FFFFFF;">hermio</span>
+                        <svg class="color-swatch-icon" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M70.667 0C77.3333 8.52273e-05 79.9999 2.66669 80 9.33301V53.333C80 59.9996 77.3334 62.6669 70.667 62.667H26.667L6.66699 80V62.667C0.000325203 62.667 0 59.9997 0 53.333V9.33301C8.70922e-05 2.66669 2.66669 8.70944e-05 9.33301 0H70.667ZM44.0078 31.3906H38.8047L39.5078 14.5625L28.3516 14.0469L27.4609 47H37.9609L38.2891 36.7344H43.6797L43.7734 47.5625L55.4922 47L54.7422 13.5781L44.0547 13.2969L44.0078 31.3906Z" fill="white"/>
+                        </svg>
+                    </div>
+                    <div class="color-info">
+                        <div class="color-name">Purple 500</div>
+                        <div class="color-code">#7C3AED</div>
+                        <div class="color-usage">Hover CTAs primaires, états actifs</div>
+                    </div>
+                </div>
+
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #6D28D9;">
+                        <span class="color-swatch-logo" style="color: #FFFFFF;">hermio</span>
+                        <svg class="color-swatch-icon" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M70.667 0C77.3333 8.52273e-05 79.9999 2.66669 80 9.33301V53.333C80 59.9996 77.3334 62.6669 70.667 62.667H26.667L6.66699 80V62.667C0.000325203 62.667 0 59.9997 0 53.333V9.33301C8.70922e-05 2.66669 2.66669 8.70944e-05 9.33301 0H70.667ZM44.0078 31.3906H38.8047L39.5078 14.5625L28.3516 14.0469L27.4609 47H37.9609L38.2891 36.7344H43.6797L43.7734 47.5625L55.4922 47L54.7422 13.5781L44.0547 13.2969L44.0078 31.3906Z" fill="white"/>
+                        </svg>
+                    </div>
+                    <div class="color-info">
+                        <div class="color-name">Purple 600</div>
+                        <div class="color-code">#6D28D9</div>
+                        <div class="color-usage">Sections sombres, backgrounds alternatifs</div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="section-subtitle">🔥 Couleurs Complémentaires POP</h3>
+            <p class="description">
+                Des accents complémentaires pour créer de la vibrance et guider l'attention. 
+                Le vert devient notre CTA secondaire principal.
+            </p>
+
+            <div class="color-grid">
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #10B981;">
+                        <span class="color-swatch-logo" style="color: #FFFFFF;">hermio</span>
+                        <svg class="color-swatch-icon" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M70.667 0C77.3333 8.52273e-05 79.9999 2.66669 80 9.33301V53.333C80 59.9996 77.3334 62.6669 70.667 62.667H26.667L6.66699 80V62.667C0.000325203 62.667 0 59.9997 0 53.333V9.33301C8.70922e-05 2.66669 2.66669 8.70944e-05 9.33301 0H70.667ZM44.0078 31.3906H38.8047L39.5078 14.5625L28.3516 14.0469L27.4609 47H37.9609L38.2891 36.7344H43.6797L43.7734 47.5625L55.4922 47L54.7422 13.5781L44.0547 13.2969L44.0078 31.3906Z" fill="white"/>
+                        </svg>
+                    </div>
+                    <div class="color-info">
+                        <div class="color-name">Success Green - SECONDARY</div>
+                        <div class="color-code">#10B981</div>
+                        <div class="color-usage">⭐ CTAs secondaires, success states, confirmations</div>
+                    </div>
+                </div>
+
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #F97316;">
+                        <span class="color-swatch-logo" style="color: #FFFFFF;">hermio</span>
+                        <svg class="color-swatch-icon" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M70.667 0C77.3333 8.52273e-05 79.9999 2.66669 80 9.33301V53.333C80 59.9996 77.3334 62.6669 70.667 62.667H26.667L6.66699 80V62.667C0.000325203 62.667 0 59.9997 0 53.333V9.33301C8.70922e-05 2.66669 2.66669 8.70944e-05 9.33301 0H70.667ZM44.0078 31.3906H38.8047L39.5078 14.5625L28.3516 14.0469L27.4609 47H37.9609L38.2891 36.7344H43.6797L43.7734 47.5625L55.4922 47L54.7422 13.5781L44.0547 13.2969L44.0078 31.3906Z" fill="white"/>
+                        </svg>
+                    </div>
+                    <div class="color-info">
+                        <div class="color-name">Orange Accent</div>
+                        <div class="color-code">#F97316</div>
+                        <div class="color-usage">Accents POP dans cartes, notifications importantes</div>
+                    </div>
+                </div>
+
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #EC4899;">
+                        <span class="color-swatch-logo" style="color: #FFFFFF;">hermio</span>
+                        <svg class="color-swatch-icon" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M70.667 0C77.3333 8.52273e-05 79.9999 2.66669 80 9.33301V53.333C80 59.9996 77.3334 62.6669 70.667 62.667H26.667L6.66699 80V62.667C0.000325203 62.667 0 59.9997 0 53.333V9.33301C8.70922e-05 2.66669 2.66669 8.70944e-05 9.33301 0H70.667ZM44.0078 31.3906H38.8047L39.5078 14.5625L28.3516 14.0469L27.4609 47H37.9609L38.2891 36.7344H43.6797L43.7734 47.5625L55.4922 47L54.7422 13.5781L44.0547 13.2969L44.0078 31.3906Z" fill="white"/>
+                        </svg>
+                    </div>
+                    <div class="color-info">
+                        <div class="color-name">Hot Pink</div>
+                        <div class="color-code">#EC4899</div>
+                        <div class="color-usage">Gradients, highlights spéciaux, cartes POP</div>
+                    </div>
+                </div>
+
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #06B6D4;">
+                        <span class="color-swatch-logo" style="color: #FFFFFF;">hermio</span>
+                        <svg class="color-swatch-icon" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M70.667 0C77.3333 8.52273e-05 79.9999 2.66669 80 9.33301V53.333C80 59.9996 77.3334 62.6669 70.667 62.667H26.667L6.66699 80V62.667C0.000325203 62.667 0 59.9997 0 53.333V9.33301C8.70922e-05 2.66669 2.66669 8.70944e-05 9.33301 0H70.667ZM44.0078 31.3906H38.8047L39.5078 14.5625L28.3516 14.0469L27.4609 47H37.9609L38.2891 36.7344H43.6797L43.7734 47.5625L55.4922 47L54.7422 13.5781L44.0547 13.2969L44.0078 31.3906Z" fill="white"/>
+                        </svg>
+                    </div>
+                    <div class="color-info">
+                        <div class="color-name">Cyan Tech</div>
+                        <div class="color-code">#06B6D4</div>
+                        <div class="color-usage">Info states, liens, badges informatifs</div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="section-subtitle">⚫ Couleurs Neutres</h3>
+            <div class="color-grid">
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #FFFFFF;">
+                        <span class="color-swatch-logo" style="color: #0F0F0F;">hermio</span>
+                        <svg class="color-swatch-icon" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M70.667 0C77.3333 8.52273e-05 79.9999 2.66669 80 9.33301V53.333C80 59.9996 77.3334 62.6669 70.667 62.667H26.667L6.66699 80V62.667C0.000325203 62.667 0 59.9997 0 53.333V9.33301C8.70922e-05 2.66669 2.66669 8.70944e-05 9.33301 0H70.667ZM44.0078 31.3906H38.8047L39.5078 14.5625L28.3516 14.0469L27.4609 47H37.9609L38.2891 36.7344H43.6797L43.7734 47.5625L55.4922 47L54.7422 13.5781L44.0547 13.2969L44.0078 31.3906Z" fill="#0F0F0F"/>
+                        </svg>
+                    </div>
+                    <div class="color-info">
+                        <div class="color-name">White / Pure Light</div>
+                        <div class="color-code">#FFFFFF</div>
+                        <div class="color-usage">Backgrounds light mode, max contraste</div>
+                    </div>
+                </div>
+
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #E5E5E5;">
+                        <span class="color-swatch-logo" style="color: #0F0F0F;">hermio</span>
+                        <svg class="color-swatch-icon" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M70.667 0C77.3333 8.52273e-05 79.9999 2.66669 80 9.33301V53.333C80 59.9996 77.3334 62.6669 70.667 62.667H26.667L6.66699 80V62.667C0.000325203 62.667 0 59.9997 0 53.333V9.33301C8.70922e-05 2.66669 2.66669 8.70944e-05 9.33301 0H70.667ZM44.0078 31.3906H38.8047L39.5078 14.5625L28.3516 14.0469L27.4609 47H37.9609L38.2891 36.7344H43.6797L43.7734 47.5625L55.4922 47L54.7422 13.5781L44.0547 13.2969L44.0078 31.3906Z" fill="#0F0F0F"/>
+                        </svg>
+                    </div>
+                    <div class="color-info">
+                        <div class="color-name">Light Gray</div>
+                        <div class="color-code">#E5E5E5</div>
+                        <div class="color-usage">Backgrounds alternatifs light, surfaces secondaires</div>
+                    </div>
+                </div>
+
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #1A1A1A;">
+                        <span class="color-swatch-logo" style="color: #FFFFFF;">hermio</span>
+                        <svg class="color-swatch-icon" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M70.667 0C77.3333 8.52273e-05 79.9999 2.66669 80 9.33301V53.333C80 59.9996 77.3334 62.6669 70.667 62.667H26.667L6.66699 80V62.667C0.000325203 62.667 0 59.9997 0 53.333V9.33301C8.70922e-05 2.66669 2.66669 8.70944e-05 9.33301 0H70.667ZM44.0078 31.3906H38.8047L39.5078 14.5625L28.3516 14.0469L27.4609 47H37.9609L38.2891 36.7344H43.6797L43.7734 47.5625L55.4922 47L54.7422 13.5781L44.0547 13.2969L44.0078 31.3906Z" fill="white"/>
+                        </svg>
+                    </div>
+                    <div class="color-info">
+                        <div class="color-name">Dark Surface</div>
+                        <div class="color-code">#1A1A1A</div>
+                        <div class="color-usage">Surfaces élevées, cards, composants</div>
+                    </div>
+                </div>
+
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #0F0F0F;">
+                        <span class="color-swatch-logo" style="color: #FFFFFF;">hermio</span>
+                        <svg class="color-swatch-icon" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M70.667 0C77.3333 8.52273e-05 79.9999 2.66669 80 9.33301V53.333C80 59.9996 77.3334 62.6669 70.667 62.667H26.667L6.66699 80V62.667C0.000325203 62.667 0 59.9997 0 53.333V9.33301C8.70922e-05 2.66669 2.66669 8.70944e-05 9.33301 0H70.667ZM44.0078 31.3906H38.8047L39.5078 14.5625L28.3516 14.0469L27.4609 47H37.9609L38.2891 36.7344H43.6797L43.7734 47.5625L55.4922 47L54.7422 13.5781L44.0547 13.2969L44.0078 31.3906Z" fill="white"/>
+                        </svg>
+                    </div>
+                    <div class="color-info">
+                        <div class="color-name">Dark Background</div>
+                        <div class="color-code">#0F0F0F</div>
+                        <div class="color-usage">Background principal mode dark</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TYPOGRAPHIE -->
+        <section class="section">
+            <h2 class="section-title">TYPOGRAPHIE</h2>
+            
+            <h3 class="section-subtitle">🎯 Familles & Usages</h3>
+            <p class="description">
+                <strong>Luckiest Guy :</strong> Logo + accents spéciaux dans les cartes POP uniquement<br>
+                <strong>Poppins :</strong> Tout le reste pour une approche professionnelle et lisible
+            </p>
+
+            <div class="typo-sample">
+                <div class="typo-display luckiest-sample" style="font-size: 56px; color: #10B981;">
+                    CARTE POP SPÉCIALE
+                </div>
+                <div class="typo-meta">
+                    <span>Luckiest Guy</span>
+                    <span>56px</span>
+                    <span>Regular (400)</span>
+                    <span>Usage: Accents dans cartes POP, visuels spéciaux</span>
+                </div>
+            </div>
+
+            <div class="typo-sample">
+                <div class="typo-display h1-sample"">
+                    Créez votre compagnon IA en 5 minutes
+                </div>
+                <div class="typo-meta">
+                    <span>Poppins</span>
+                    <span>64px</span>
+                    <span>ExtraBold (800)</span>
+                    <span>Usage: H1, hero sections, titres majeurs</span>
+                </div>
+            </div>
+
+            <div class="typo-sample">
+                <div class="typo-display h2-sample">
+                    Transformez votre productivité
+                </div>
+                <div class="typo-meta">
+                    <span>Poppins</span>
+                    <span>48px</span>
+                    <span>ExtraBold (800)</span>
+                    <span>Usage: H2, sections majeures</span>
+                </div>
+            </div>
+
+            <div class="typo-sample">
+                <div class="typo-display h3-sample">
+                    Des fonctionnalités puissantes
+                </div>
+                <div class="typo-meta">
+                    <span>Poppins</span>
+                    <span>32px</span>
+                    <span>Bold (700)</span>
+                    <span>Usage: H3, titres de cards</span>
+                </div>
+            </div>
+
+            <div class="typo-sample">
+                <div class="typo-display body-sample">
+                    Hermio vous accompagne dans toutes vos tâches quotidiennes. 
+                    Créez votre compagnon IA personnalisé et automatisez votre workflow en quelques clics.
+                </div>
+                <div class="typo-meta">
+                    <span>Poppins</span>
+                    <span>16px</span>
+                    <span>Regular (400)</span>
+                    <span>Usage: Body text, paragraphes</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXEMPLES DE SECTIONS -->
+        <section class="section">
+            <h2 class="section-title">SECTIONS</h2>
+            <p class="description">
+                Différentes lames (sections) avec des backgrounds variés pour créer du rythme visuel.
+            </p>
+
+            <div class="section-example section-light">
+                <h3>SECTION LIGHT</h3>
+                <p>Background clair pour un maximum de contraste. Idéal pour le contenu dense et la lisibilité optimale.</p>
+                <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                    <a href="#" class="btn-demo btn-purple">Commencer</a>
+                    <a href="#" class="btn-demo btn-green">Action Secondaire</a>
+                </div>
+            </div>
+
+            <div class="section-example section-dark">
+                <h3>SECTION DARK</h3>
+                <p>Notre background principal. Moderne, tech, réduit la fatigue oculaire. Le purple pop naturellement.</p>
+                <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                    <a href="#" class="btn-demo btn-purple">Découvrir</a>
+                    <a href="#" class="btn-demo btn-green">En savoir plus</a>
+                </div>
+            </div>
+
+            <div class="section-example section-purple">
+                <h3>SECTION PURPLE</h3>
+                <p>Immersion totale dans notre couleur signature. Pour les sections hero et les moments forts.</p>
+                <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                    <a href="#" class="btn-demo btn-green">Essayer gratuitement</a>
+                    <a href="#" class="btn-demo btn-outline btn-outline-white">En savoir plus</a>
+                </div>
+            </div>
+
+            <div class="section-example section-gradient">
+                <h3>SECTION GRADIENT</h3>
+                <p>Du purple au pink pour des moments spectaculaires. À utiliser avec parcimonie pour les CTAs premium.</p>
+                <a href="#" class="btn-demo btn-outline btn-outline-white">Démarrer maintenant</a>
+            </div>
+        </section>
+
+        <!-- BOUTONS -->
+        <section class="section">
+            <h2 class="section-title">BOUTONS</h2>
+            
+            <div class="components-dual">
+                <!-- DARK MODE -->
+                <div class="component-card-dark">
+                    <div class="component-title-dark">🌙 DARK MODE</div>
+                    
+                    <div class="button-grid">
+                        <div>
+                            <p style="color: #8B5CF6; font-size: 14px; font-weight: 600; margin-bottom: 15px;">Primary Purple</p>
+                            <div class="button-row">
+                                <button class="btn-demo btn-purple">Commencer</button>
+                                <button class="btn-demo btn-purple">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M5 12h14"/>
+                                        <path d="m12 5 7 7-7 7"/>
+                                    </svg>
+                                    Avec icône
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <p style="color: #10B981; font-size: 14px; font-weight: 600; margin-bottom: 15px;">Secondary Green</p>
+                            <div class="button-row">
+                                <button class="btn-demo btn-green">Action Secondaire</button>
+                                <button class="btn-demo btn-green">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"/>
+                                    </svg>
+                                    Valider
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <p style="color: #8B5CF6; font-size: 14px; font-weight: 600; margin-bottom: 15px;">Outline</p>
+                            <div class="button-row">
+                                <button class="btn-demo btn-outline btn-outline-purple">En savoir plus</button>
+                                <button class="btn-demo btn-outline btn-outline-green">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <path d="M12 16v-4"/>
+                                        <path d="M12 8h.01"/>
+                                    </svg>
+                                    Info
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LIGHT MODE -->
+                <div class="component-card-light">
+                    <div class="component-title-light">☀️ LIGHT MODE</div>
+                    
+                    <div class="button-grid">
+                        <div>
+                            <p style="color: #6D28D9; font-size: 14px; font-weight: 600; margin-bottom: 15px;">Primary Purple</p>
+                            <div class="button-row">
+                                <button class="btn-demo btn-purple">Commencer</button>
+                                <button class="btn-demo btn-purple">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M5 12h14"/>
+                                        <path d="m12 5 7 7-7 7"/>
+                                    </svg>
+                                    Avec icône
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <p style="color: #059669; font-size: 14px; font-weight: 600; margin-bottom: 15px;">Secondary Green</p>
+                            <div class="button-row">
+                                <button class="btn-demo btn-green">Action Secondaire</button>
+                                <button class="btn-demo btn-green">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"/>
+                                    </svg>
+                                    Valider
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <p style="color: #6D28D9; font-size: 14px; font-weight: 600; margin-bottom: 15px;">Outline</p>
+                            <div class="button-row">
+                                <button class="btn-demo btn-outline btn-outline-purple">En savoir plus</button>
+                                <button class="btn-demo btn-outline btn-outline-green">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <path d="M12 16v-4"/>
+                                        <path d="M12 8h.01"/>
+                                    </svg>
+                                    Info
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BADGES -->
+        <section class="section">
+            <h2 class="section-title">BADGES</h2>
+            
+            <div class="components-dual">
+                <!-- DARK MODE -->
+                <div class="component-card-dark">
+                    <div class="component-title-dark">🌙 DARK MODE</div>
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap; justify-content: center;">
+                        <span class="badge badge-purple">NOUVEAU</span>
+                        <span class="badge badge-green">VALIDÉ</span>
+                        <span class="badge badge-orange">POP</span>
+                        <span class="badge badge-cyan">INFO</span>
+                        <span class="badge badge-outline-dark">BETA</span>
+                    </div>
+                </div>
+
+                <!-- LIGHT MODE -->
+                <div class="component-card-light">
+                    <div class="component-title-light">☀️ LIGHT MODE</div>
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap; justify-content: center;">
+                        <span class="badge badge-purple">NOUVEAU</span>
+                        <span class="badge badge-green">VALIDÉ</span>
+                        <span class="badge badge-orange">POP</span>
+                        <span class="badge badge-cyan">INFO</span>
+                        <span class="badge badge-outline-light">BETA</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ICONOGRAPHIE -->
+        <section class="section">
+            <h2 class="section-title">ICONOGRAPHIE</h2>
+            
+            <h3 class="section-subtitle">🎨 Approche Double</h3>
+            <p class="description">
+                <strong>Emojis :</strong> Pour le front-end (textes, cartes, messages) — apportent chaleur et accessibilité<br>
+                <strong>Lucide Icons :</strong> Pour tous les éléments UI (boutons, badges, menu, dashboards) — look tech et professionnel
+            </p>
+
+            <h3 class="section-subtitle">😊 Emojis - Utilisation dans le Texte</h3>
+            <p class="description">
+                Les emojis enrichissent le contenu textuel et créent de l'engagement émotionnel. 
+                À utiliser dans les descriptions, les cartes de features, les messages de succès/erreur.
+            </p>
+            
+            <div class="icon-grid">
+                <div class="icon-item">
+                    <div class="icon-symbol" style="color: #8B5CF6;">✨</div>
+                    <div class="icon-name">Magic/AI</div>
+                </div>
+                <div class="icon-item">
+                    <div class="icon-symbol" style="color: #8B5CF6;">⚡</div>
+                    <div class="icon-name">Speed/Power</div>
+                </div>
+                <div class="icon-item">
+                    <div class="icon-symbol" style="color: #10B981;">✅</div>
+                    <div class="icon-name">Success</div>
+                </div>
+                <div class="icon-item">
+                    <div class="icon-symbol" style="color: #F97316;">🔥</div>
+                    <div class="icon-name">Hot/Trending</div>
+                </div>
+                <div class="icon-item">
+                    <div class="icon-symbol" style="color: #8B5CF6;">💜</div>
+                    <div class="icon-name">Love/Favorite</div>
+                </div>
+                <div class="icon-item">
+                    <div class="icon-symbol" style="color: #EC4899;">🎯</div>
+                    <div class="icon-name">Target/Goal</div>
+                </div>
+                <div class="icon-item">
+                    <div class="icon-symbol" style="color: #06B6D4;">🚀</div>
+                    <div class="icon-name">Launch/Start</div>
+                </div>
+                <div class="icon-item">
+                    <div class="icon-symbol" style="color: #10B981;">🎉</div>
+                    <div class="icon-name">Celebration</div>
+                </div>
+            </div>
+
+            <h3 class="section-subtitle">🎨 Lucide Icons - Éléments UI</h3>
+            <p class="description">
+                Les icônes Lucide sont utilisées pour TOUS les éléments UI : boutons, badges, navigation, menus, formulaires, dashboards. 
+                Style moderne, arrondis, stroke 2px. Consultez <a href="https://lucide.dev/icons" target="_blank" style="color: #8B5CF6; text-decoration: underline;">lucide.dev/icons</a> 
+                pour l'ensemble des icônes disponibles.
+            </p>
+
+            <div class="lucide-section" style="background: #8B5CF6; border-color: #7C3AED;">
+                <h4 style="color: #FFFFFF; margin-bottom: 20px; font-size: 22px;">🔥 Icônes Essentielles - Communication & Réseaux Sociaux</h4>
+                <p style="color: rgba(255,255,255,0.9); margin-bottom: 30px;">
+                    Pour l'application Hermio, ces icônes sont critiques pour la gestion des canaux de communication.
+                </p>
+                <div class="lucide-grid">
+                    <div class="lucide-item" style="background: #7C3AED; border-color: #6D28D9;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        </svg>
+                        <div class="lucide-name" style="color: #FFFFFF; font-weight: 700;">message-circle</div>
+                        <div style="color: rgba(255,255,255,0.8); font-size: 11px; margin-top: 5px;">Chat</div>
+                    </div>
+                    
+                    <div class="lucide-item" style="background: #7C3AED; border-color: #6D28D9;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="20" height="16" x="2" y="4" rx="2"/>
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                        </svg>
+                        <div class="lucide-name" style="color: #FFFFFF; font-weight: 700;">mail</div>
+                        <div style="color: rgba(255,255,255,0.8); font-size: 11px; margin-top: 5px;">Email</div>
+                    </div>
+                    
+                    <div class="lucide-item" style="background: #7C3AED; border-color: #6D28D9;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                        </svg>
+                        <div class="lucide-name" style="color: #FFFFFF; font-weight: 700;">facebook</div>
+                        <div style="color: rgba(255,255,255,0.8); font-size: 11px; margin-top: 5px;">Facebook</div>
+                    </div>
+                    
+                    <div class="lucide-item" style="background: #7C3AED; border-color: #6D28D9;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+                        </svg>
+                        <div class="lucide-name" style="color: #FFFFFF; font-weight: 700;">instagram</div>
+                        <div style="color: rgba(255,255,255,0.8); font-size: 11px; margin-top: 5px;">Instagram</div>
+                    </div>
+                    
+                    <div class="lucide-item" style="background: #7C3AED; border-color: #6D28D9;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                            <rect width="4" height="12" x="2" y="9"/>
+                            <circle cx="4" cy="4" r="2"/>
+                        </svg>
+                        <div class="lucide-name" style="color: #FFFFFF; font-weight: 700;">linkedin</div>
+                        <div style="color: rgba(255,255,255,0.8); font-size: 11px; margin-top: 5px;">LinkedIn</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lucide-section">
+                <h4 style="color: #8B5CF6; margin-bottom: 20px;">Exemples d'icônes Lucide complémentaires</h4>
+                <div class="lucide-grid">
+                    <div class="lucide-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14"/>
+                            <path d="m12 5 7 7-7 7"/>
+                        </svg>
+                        <div class="lucide-name">arrow-right</div>
+                    </div>
+                    
+                    <div class="lucide-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                        <div class="lucide-name">check</div>
+                    </div>
+                    
+                    <div class="lucide-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" x2="6" y1="6" y2="18"/>
+                            <line x1="6" x2="18" y1="6" y2="18"/>
+                        </svg>
+                        <div class="lucide-name">x</div>
+                    </div>
+                    
+                    <div class="lucide-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#06B6D4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 16v-4"/>
+                            <path d="M12 8h.01"/>
+                        </svg>
+                        <div class="lucide-name">info</div>
+                    </div>
+                    
+                    <div class="lucide-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="3" x2="21" y1="6" y2="6"/>
+                            <line x1="3" x2="21" y1="12" y2="12"/>
+                            <line x1="3" x2="21" y1="18" y2="18"/>
+                        </svg>
+                        <div class="lucide-name">menu</div>
+                    </div>
+                    
+                    <div class="lucide-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#EC4899" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                        </svg>
+                        <div class="lucide-name">heart</div>
+                    </div>
+                    
+                    <div class="lucide-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                        <div class="lucide-name">settings</div>
+                    </div>
+                    
+                    <div class="lucide-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#06B6D4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                        <div class="lucide-name">users</div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px; padding: 20px; background: #0F0F0F; border-radius: 12px;">
+                    <h4 style="color: #8B5CF6; margin-bottom: 15px;">Règles Lucide Icons</h4>
+                    <ul style="color: #B8B8B8; line-height: 2;">
+                        <li><strong>Stroke:</strong> 2px pour la cohérence</li>
+                        <li><strong>Taille:</strong> 16px (petit) / 20px (standard) / 24px (grand) / 32px+ (hero)</li>
+                        <li><strong>Couleurs:</strong> Utiliser notre palette (Purple, Green, Orange, Cyan)</li>
+                        <li><strong>Usage:</strong> Boutons, badges, menu, navigation, formulaires, dashboards</li>
+                        <li><strong>Style:</strong> Rounded, moderne, minimaliste</li>
+                        <li><strong>Accessibilité:</strong> Toujours accompagner d'un label texte ou aria-label</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- GUIDELINES FINALES -->
+        <section class="section">
+            <h2 class="section-title">GUIDELINES</h2>
+            
+            <div class="typo-sample">
+                <h4 style="color: #8B5CF6; margin-bottom: 15px;">✅ À FAIRE</h4>
+                <ul style="color: #B8B8B8; line-height: 2;">
+                    <li>Logo : texte "hermio" en minuscules + icône H en exposant</li>
+                    <li>Logo : Icône TOUJOURS purple (#8B5CF6), sauf sur fond purple où elle devient blanche</li>
+                    <li>Utiliser Purple 400 (#8B5CF6) pour tous les CTAs primaires</li>
+                    <li>Utiliser Green (#10B981) pour tous les CTAs secondaires</li>
+                    <li>H1/H2 en Poppins ExtraBold (800) pour un rendu professionnel</li>
+                    <li>Luckiest Guy uniquement pour logo et accents POP spéciaux</li>
+                    <li>Emojis pour enrichir le texte et créer de l'engagement</li>
+                    <li>Lucide icons pour TOUS les éléments UI (boutons, badges, menus...)</li>
+                    <li>Créer versions dark ET light de tous les composants</li>
+                    <li>Vérifier les contrastes WCAG AAA (4.5:1 minimum)</li>
+                    <li>Icons avec label texte ou aria-label pour l'accessibilité</li>
+                </ul>
+            </div>
+
+            <div class="typo-sample">
+                <h4 style="color: #F97316; margin-bottom: 15px;">❌ À ÉVITER</h4>
+                <ul style="color: #B8B8B8; line-height: 2;">
+                    <li>Logo en majuscules → toujours "hermio" en minuscules</li>
+                    <li>Utiliser Luckiest Guy pour les H1/H2 classiques → Poppins ExtraBold</li>
+                    <li>Utiliser Orange pour CTAs secondaires → Green plus accessible</li>
+                    <li>Mélanger emojis et Lucide icons pour le même usage</li>
+                    <li>Oublier les icônes sur les boutons → améliore la clarté</li>
+                    <li>Plus de 2-3 couleurs d'accent par section</li>
+                    <li>Oublier les versions light des composants</li>
+                    <li>Icons sans contexte textuel → problèmes d'accessibilité</li>
+                    <li>Animations trop rapides → transitions douces (0.3s)</li>
+                    <li>Logo sans zone de protection suffisante</li>
+                </ul>
+            </div>
+
+            <div class="typo-sample">
+                <h4 style="color: #10B981; margin-bottom: 15px;">💡 BEST PRACTICES</h4>
+                <ul style="color: #B8B8B8; line-height: 2;">
+                    <li><strong>Logo :</strong> Texte minuscule + icône exposant, zone de protection = hauteur H</li>
+                    <li><strong>Hiérarchie :</strong> Purple primaire, Green secondaire, Orange/Pink accents POP</li>
+                    <li><strong>Typographie :</strong> Bold min (700) titres, ExtraBold (800) H1/H2</li>
+                    <li><strong>Icons :</strong> Emojis texte (chaleur) + Lucide UI (tech/pro)</li>
+                    <li><strong>Boutons :</strong> Toujours inclure version avec icône pour clarté</li>
+                    <li><strong>Composants :</strong> Tester en dark ET light systématiquement</li>
+                    <li><strong>Accessibilité :</strong> Contraste 4.5:1 min, taille texte 14px min, labels icons</li>
+                    <li><strong>Animations :</strong> 0.3s ease pour transitions, éviter le trop rapide</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <div style="text-align: center; padding-top: 60px; border-top: 2px solid var(--border-color);">
+            <div style="display: inline-flex; align-items: flex-start; gap: 8px; margin-bottom: 20px;">
+                <span style="font-family: 'Luckiest Guy', cursive; font-size: 48px; color: var(--logo-text); line-height: 1;">hermio</span>
+                <svg width="32" height="32" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-top: -4px;">
+                    <path d="M0 9.33333C0 2.66667 2.66667 0 9.33333 0H70.6667C77.3333 0 80 2.66667 80 9.33333V53.3333C80 60 77.3333 62.6667 70.6667 62.6667H26.6667L6.66667 80V62.6667C0 62.6667 0 60 0 53.3333V9.33333Z" fill="#8B5CF6"/>
+                    <path d="M55.4922 47L43.7734 47.5625L43.6797 36.7344H38.2891L37.9609 47H27.4609L28.3516 14.0469L39.5078 14.5625L38.8047 31.3906H44.0078L44.0547 13.2969L54.7422 13.5781L55.4922 47Z" fill="white"/>
+                </svg>
+            </div>
+            <p style="color: var(--text-secondary);">Design System v3.0 — Final • Créé avec passion 💜</p>
+        </div>
+    </div>
+
+    <script>
+        // Theme toggle functionality
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            updateThemeUI(newTheme);
+        }
+
+        function updateThemeUI(theme) {
+            const themeIcon = document.getElementById('themeIcon');
+            const themeText = document.getElementById('themeText');
+            
+            if (theme === 'dark') {
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'Dark Mode';
+            } else {
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Light Mode';
+            }
+        }
+
+        // Initialize theme on page load
+        (function() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            updateThemeUI(savedTheme);
+        })();
+    </script>
+</body>
+</html>
